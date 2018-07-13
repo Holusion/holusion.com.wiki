@@ -13,7 +13,7 @@ Un *post* doit être daté. Le fichier est toujours nommé `yyyy-mm-dd-titre_du_
 Additionellement, on peut donner des `tags` au post pour le relier à du contenu similaire.
 
 Exemple d'entête de post : 
-```
+```yaml
 ---
 title: Digital Art
 image: /static/img/posts/art_numerique/h_itsme_titre.jpg
@@ -22,3 +22,66 @@ tags: evenementiel, formation
 ---
 ```
 #### products : les produits
+
+similaires aux **posts**, mais sans date.
+
+Les produits sont surtout définis par leurs propriétés. e.g. le prism : 
+```yaml
+---
+title: Prism
+image: /build/img/products/Prism_v2_voiture.jpg
+image2x: /build/img/products/Prism_v2_voiture_2x.jpg
+abstract: L'Holusion Prism est une vitrine qui diffuse les hologrammes à 360°
+rank: 0
+tags: prism
+slides:
+  -
+    image: /static/img/products/Prism_v2_montre.jpg
+  -
+    image: /static/img/products/prism_comenor.jpg
+header: Vitrine interactive
+picto: /static/img/products/picto_prism.png
+price: "2 000,00"
+properties:
+  display:
+    brightness: 800cd/m²
+    contrast: "1000:1"
+    resolution: "1280&times;1024"
+    full_display_area: 376.3(H) x 301.1(V) mm
+    diagonal: 19" (4:3)
+  characteristics:
+    size: 45(L) x 38(l) x 26(h) cm
+    weight: 7kg
+    power: 40W
+    cpu: INTEL Celeron J1900
+    setup: Plug & Play
+  options:
+    transport: flight case trolley
+    nfc: pilotez votre playlist
+---
+```
+On spécifie : 
+* L'image de la page (optionellement, l'alternative **x2**).
+* Le titre `title`
+* Le sous titre `header`
+* la description courte `abstract`
+* Les `slides`, images en 800x450 qui présentent le produit
+* le `picto`, svg schématique du produit
+* le prix, `price` (exprimé en chaine de caractères!)
+* les propriétés (cf. [ci-dessous](#site-data])
+
+
+## _data : données du site
+
+*Sorte de base de données textuelle au format yaml, le dossier `_data` sert surtout à stocker les chaines de caractères localisées*
+
+Par exemple, le fichier `strings.yml` contiens toutes les chaines de caractères de l'interface à traduire : 
+```yaml
+about: #désignation de la page about.html
+  fr: A propos
+  en: About
+```
+On s'y réfèrera dans les différents [templates](https://jekyllrb.com/docs/templates/) avec la syntaxe suivante : 
+```liquid
+{{site.data.strings["about"][page.lang]}}
+```
