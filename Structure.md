@@ -70,12 +70,31 @@ On spécifie :
 * Les `slides`, images en 800x450 qui présentent le produit
 * le `picto`, svg schématique du produit
 * le prix, `price` (exprimé en chaine de caractères!)
-* les propriétés (cf. [ci-dessous](#site-data])
+* les propriétés (cf. [ci-dessous](#_data--données-du-site])
 
+#### static et src
 
-## _data : données du site
+Le dossier `static/` contiens tous les assets du site : Images, vidéos, fichiers divers. Un fichier rangé par exemple dans `static/img/products/foo.png` sera disponible à l'adresse `/static/img/products/foo.png`
+
+Le dossier `src/` est un peu particulier : Il n'est pas publié directement mais intègre une logique de transformation des assets : Tous les fichiers de ce dossier sont copiés dans le répertoire `build/` au moment de la construction du site avec les transformations suivantes :
+
+* images `foo.png`, `foo.xcf` ou `foo.psd`
+  * `foo_2x.png` png optimisé compressé, résolution 100%
+  * `foo.png` png optimisé compressé, résolution 50%
+  * `foo_2x.jpg` jpg, résolution 100%
+  * `foo.jpg` jpg, résolution 50%
+* vidéos `foo.mp4`
+  * `foo.mp4` (compatible iphone)
+  * `foo.webm`
+  * `foo.ogv`
+
+C'est aussi dans le dossier `src/` qu'on range les icônes qui seront intégrées par le plugin `svg`.
+
+## Templates
+#### _data : données du site
 
 *Sorte de base de données textuelle au format yaml, le dossier `_data` sert surtout à stocker les chaines de caractères localisées*
+
 
 Par exemple, le fichier `strings.yml` contiens toutes les chaines de caractères de l'interface à traduire : 
 ```yaml
@@ -87,3 +106,18 @@ On s'y réfèrera dans les différents [templates](https://jekyllrb.com/docs/tem
 ```liquid
 {{site.data.strings["about"][page.lang]}}
 ```
+Référence complète pour [site.data](SiteData)
+
+#### _includes et _layouts
+
+Voir la doc Jekyll sur les [templates](https://jekyllrb.com/docs/templates/) et éventuellement la documentaiton avancée sur la syntaxe [Liquid](https://shopify.github.io/liquid/).
+
+
+#### _css
+
+Le site utilise la syntaxe [scss](https://sass-lang.com/guide) pour ses feuilles de style. [Bootstrap 4](http://getbootstrap.com/docs/4.1/getting-started/introduction/) est inclus, et la majorité des modifications majeures (taille de police, couleur, padding) peut se faire : 
+
+1. En utilisant des composants et classes de bootstrap
+2. En modifiant les variables du framework dans le fichier `_css/_variables.scss` (liste des [variables](https://github.com/twbs/bootstrap/blob/v4-dev/scss/_variables.scss) )
+
+
