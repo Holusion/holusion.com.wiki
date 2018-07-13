@@ -2,6 +2,8 @@
 
 Il peut être utile de se renseigner sur [Jekyll](https://jekyllrb.com/docs/home/) (le générateur de site utilisé) avant tout. Les pages sont écrites en html (`.html`) ou en markdown (`.md`).
 
+On sépare les pages individuelles (`fr/`, `en/`, `_content_dev`) des templates, fragments et styles (`_includes`, `_layouts`, `_css`, `_data`).
+
 ## Dossiers principaux
 
 Le site est en deux langues, séparées dans deux dossiers : `fr/` et `en/`. Dans chacun d'eux on retrouvera les mêmes répertoires "spéciaux" : 
