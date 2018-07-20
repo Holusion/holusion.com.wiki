@@ -25,3 +25,12 @@ Inclut une vidéo youtube en fournissant son **ID**. L'intérêt par rapport à 
 * Chargement asynchrone, ne ralentit pas le chargement de la page
 * Format [responsive](http://getbootstrap.com/docs/4.1/utilities/embed/)
 
+## Analytics
+
+[holusion.com](https://holusion.com) utilise google analytics via [gtag](https://developers.google.com/analytics/devguides/collection/gtagjs/). 
+L'include `scripts/analytics_privacy.html` ajouté à chaque page gère la mise en conformité RGPD.
+
+Outre les fonctions standard, le site utilise à l'occasion des [events](https://developers.google.com/analytics/devguides/collection/gtagjs/events) pour mesurer des interactions. Typiquement, efficacité des **Call to Action**. 
+```
+<a href="..." onclick="gtag('event','click', {event_category: 'social', event_label: 'facebook'})">Facebook</a>
+```
