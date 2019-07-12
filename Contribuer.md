@@ -9,7 +9,7 @@ Nécessite un terminal. Pour windows, [windows subsystem for linux](https://docs
 
 Certains paquets sont disponibles dans le "package manager" : 
 ```
-sudo apt install imagemagick xcftools libav-tools git
+sudo apt install imagemagick xcftools git
 ```
 
 D'autres nécessitent une installation manuelle : 
