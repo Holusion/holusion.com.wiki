@@ -22,9 +22,9 @@ D'autres nécessitent une installation manuelle :
 
 Cloner le dépôt (prévoir une [clé ssh](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/) ) : 
 ```
-git clone git@github.com:holusion/holusion.com
+git clone --filter=blob:none git@github.com:holusion/holusion.com
 ```
-La copie peut être relativement longue (~3Go)...
+La copie peut être relativement longue (~3Go). c'est pour cette raison qu'on utilise un "[blobless clone](https://github.blog/2020-12-21-get-up-to-speed-with-partial-clone-and-shallow-clone/)"
 
 Ensuite, se déplacer dans le nouveau répertoire
 ```
