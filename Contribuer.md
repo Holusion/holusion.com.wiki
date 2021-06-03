@@ -9,13 +9,13 @@ Nécessite un terminal. Pour windows, [windows subsystem for linux](https://docs
 
 Certains paquets sont disponibles dans le "package manager" : 
 ```
-sudo apt install imagemagick xcftools git
+sudo apt install imagemagick git libvips-tools
 ```
 
-D'autres nécessitent une installation manuelle : 
+Installer manuellement si nécessaire : 
 
 * [rvm](https://rvm.io/rvm/install)
-* [nodejs](https://github.com/nodesource/distributions#deb) (version >=8)
+* [nodejs](https://github.com/nodesource/distributions#deb) (version 12 recommandée)
 * [git lfs](https://github.com/git-lfs/git-lfs/wiki/Installation)
 
 ### Mise en place
