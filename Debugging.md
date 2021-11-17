@@ -18,3 +18,17 @@ YMMV, adapter selon l'erreur rencontrée...
   * Stopper - redémarrer Jekyll
 * Les dépendances sont mal enregistrées par certains plugins
   * supprimer le build local avec `rm -rf _site`
+
+# Les tests ne se lancent pas sur Windows WSL
+
+Dans `e2e.test.js`, remplacer l'executablePath des options de puppeteer par le chemin local de Chrome.
+
+**exemple** :
+
+```js
+const options = {
+  headless:process.env["HEADLESS"] == "false"? false : true,
+  executablePath: '/mnt/c/Program\ Files\ \(x86\)/Google/Chrome/Application/chrome.exe',
+  args:["--no-sandbox"]
+};
+```
