@@ -19,9 +19,9 @@ YMMV, adapter selon l'erreur rencontrée...
 * Les dépendances sont mal enregistrées par certains plugins
   * supprimer le build local avec `rm -rf _site`
 
-# Les tests ne se lancent pas sur Windows WSL
+# Les tests ne se lancent pas en local sur Windows WSL
 
-Dans `e2e.test.js`, remplacer l'executablePath des options de puppeteer par le chemin local de Chrome.
+Dans `e2e.test.js`, remplacer temporairement l'executablePath des options de puppeteer par le chemin local de Chrome.
 
 **exemple** :
 
